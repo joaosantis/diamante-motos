@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Moto</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<h2 th:text="${moto.id} != null ? 'Editar Moto' : 'Nova Moto'"></h2>
+<form th:action="@{/motos}" method="post" th:object="${moto}">
+    <input type="hidden" th:field="*{id}"/>
+    <label>Placa: <input th:field="*{placa}" required/></label><br/>
+    <label>Modelo: <input th:field="*{modelo}" required/></label><br/>
+    <label>Status:
+        <select th:field="*{status}">
+            <option>DISPONIVEL</option>
+            <option>EM_USO</option>
+            <option>MANUTENCAO</option>
+        </select>
+    </label><br/>
+    <button type="submit">Salvar</button>
+</form>
+<a th:href="@{/motos}">Voltar</a>
+</body>
+</html>
